@@ -3,3 +3,6 @@ bundled
 dist/*
 !dist/*.php
 node_modules
+.DS_Store
+/pdf-embed-block.zip
+build/**/*.map

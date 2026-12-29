@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Spinner } from '@wordpress/components';
-import { MediaPlaceholder } from '../../../bpl-tools/Components';
+import { MediaPlaceholder } from '../../../bpl-tools/Components/MediaControl/MediaControl';
 import { tabController } from '../../../bpl-tools/utils/functions';
 import Style from './Style';
 import ViewSDKClient from './ViewSDKClient';
@@ -13,16 +13,17 @@ import { withSelect } from '@wordpress/data';
 import ShortCode from './components/ShortCode/ShortCode';
 import ApiKeyPlaceholder from './ApiKeyPlaceholder';
 import AlignToolbar from './components/AlignToolbar';
+import { getEmbedMode } from './utils/getEmbedMode';
 
 const Edit = props => {
 	const { className, attributes, setAttributes, clientId, isSelected, currentPostId, CPTType } = props;
 	const { file = {}, config = {}, options = {} } = attributes;
+	const embedMode = getEmbedMode(config);
 
 	const [status, setStatus] = useState(null);
 	const { data: apiKey, isLoading: dataLoading } = useWPOptionQuery('pebAPIKey', status);
 	const { saveData, isLoading } = useWPOptionMutation('pebAPIKey', { type: 'string' }, setStatus);
 
-	const isPremium = false;
 
 	const shortcode = `[pdf_embed id=${currentPostId}]`;
 
@@ -41,17 +42,17 @@ const Edit = props => {
 			const viewSDKClient = new ViewSDKClient(targetWindow, targetDocument);
 
 			viewSDKClient.ready().then(() => {
-				viewSDKClient.previewFile(cleanId, { embedMode: config?.embedMode }, attributes, apiKey);
+				viewSDKClient.previewFile(cleanId, { embedMode }, attributes, apiKey);
 			});
 		}
-	}, [apiKey, file, config?.embedMode, options, containerRef.current]);
+	}, [apiKey, file, embedMode, options, containerRef.current]);
 
 	const blockProps = useBlockProps({
 		className,
 		id: `pebPDFEmbed_${clientId.replace(/-/g, '_')}`,
 		style: {
 			position: 'relative',
-			minHeight: (file?.url && (config?.embedMode === 'SIZED_CONTAINER' || !config?.embedMode)) ? (attributes.height || '469px') : 'auto',
+			minHeight: (file?.url && embedMode === 'SIZED_CONTAINER') ? (attributes.height || '469px') : 'auto',
 			width: '100%'
 		},
 		onClick: () => {
@@ -73,7 +74,7 @@ const Edit = props => {
 			<div {...blockProps}>
 				<AlignToolbar {...{ attributes, setAttributes }} />
 
-				<Settings {...{ attributes, setAttributes, dataLoading, saveData, isLoading, data: apiKey, isPremium }} />
+				<Settings {...{ attributes, setAttributes, dataLoading, saveData, isLoading, data: apiKey }} />
 
 			{!apiKey ? (
 				<ApiKeyPlaceholder data={apiKey} saveData={saveData} isLoading={isLoading} />
@@ -103,10 +104,8 @@ const Edit = props => {
 					></div>
 
 					<div className='pebPDFEmbed' ref={containerRef}>
-						{config?.embedMode === 'SIZED_CONTAINER' && <div className='pebSizedContainer' id={`pebPDFArea_${clientId.replace(/-/g, '_')}`}></div>}
-						{config?.embedMode === 'IN_LINE' && <div className='pebInLine' id={`pebPDFArea_${clientId.replace(/-/g, '_')}`}></div>}
-						{config?.embedMode === 'LIGHTBOX' && <div className='pebLightbox' id={`pebPDFArea_${clientId.replace(/-/g, '_')}`}></div>}
-						{config?.embedMode === 'FULL_WINDOW' && <div className='pebFullWindow' id={`pebPDFArea_${clientId.replace(/-/g, '_')}`}></div>}
+						{embedMode === 'SIZED_CONTAINER' && <div className='pebSizedContainer' id={`pebPDFArea_${clientId.replace(/-/g, '_')}`}></div>}
+						{embedMode === 'IN_LINE' && <div className='pebInLine' id={`pebPDFArea_${clientId.replace(/-/g, '_')}`}></div>}
 					</div>
 				</>
 			) : (
@@ -126,13 +125,11 @@ const Edit = props => {
 
 
 export default withSelect((select) => {
-	const { getDeviceType } = select("core/editor");
-	const currentPostId = select('core/editor').getCurrentPostId();
-	const CPTType = select('core/editor').getCurrentPostType?.();
+	// The Widgets screen has no core/editor store
+	const editor = select('core/editor');
 
 	return {
-		device: getDeviceType()?.toLowerCase(),
-		currentPostId,
-		CPTType
+		currentPostId: editor?.getCurrentPostId?.(),
+		CPTType: editor?.getCurrentPostType?.()
 	};
 })(Edit);

@@ -5,7 +5,7 @@
 [![WordPress Support](https://img.shields.io/badge/WordPress-6.5+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/pdf-embed-block/)
 [![PHP Support](https://img.shields.io/badge/PHP-7.1+-777bb4.svg?style=flat-square&logo=php)](https://wordpress.org/plugins/pdf-embed-block/)
 [![GPLv3 License](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)](https://wordpress.org/plugins/pdf-embed-block/)
-[![Stable Version](https://img.shields.io/badge/Version-1.3.3-blue.svg?style=flat-square)](https://wordpress.org/plugins/pdf-embed-block/)
+[![Stable Version](https://img.shields.io/badge/Version-1.3.5-blue.svg?style=flat-square)](https://wordpress.org/plugins/pdf-embed-block/)
 
 **PDF Embed Block** is a lightweight, high-performance, and fully responsive Gutenberg block and shortcode plugin for WordPress. It allows your website visitors to view and embed PDF files easily in your posts or pages using the official Adobe PDF Embed API.
 
@@ -68,9 +68,13 @@ Embed any saved PDF Embed configuration anywhere on your site:
 - **Frontend JS/React:** React is used to drive the custom Gutenberg block interfaces, custom sidebars, and admin dashboard fields.
 - **Build System:** Gulp handles packaging and ZIP compilation, while Webpack via `@wordpress/scripts` handles block transpilation and code splitting.
 - **bpl-tools (Shared Utility):** A shared utility library providing admin dashboard components and common Gutenberg editor controls.
-  - **Source/GitHub:** [bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
+  - **Version:** 3.2.1 (commit `93af000`)
+  - **Source/GitHub:** [bPlugins/bpl-tools v3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
   - **License:** GPL-2.0-or-later
-  - **External Services:** Connects to bPlugins and Freemius services for product data and checkout functionality.
+  - **External Services:** None. The parts used in this plugin make no requests of their own.
+- **Freemius Lite SDK:** Shows the optional opt-in screen. Version 2.3.5 is included unchanged in `vendor/freemius-lite`.
+  - **Source/GitHub:** [bPlugins/freemius-lite-sdk v2.3.5](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5)
+  - **License:** GPL-2.0-or-later
 
 ---
 
@@ -86,7 +90,7 @@ Embed any saved PDF Embed configuration anywhere on your site:
   - [core.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/pdf-embed-block/includes/core.php): Main plugin bootstrapper and loader.
   - [Init.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/pdf-embed-block/includes/Init.php): Registers block types and custom post types.
   - [AdminMenu.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/pdf-embed-block/includes/AdminMenu.php): Creates submenu page for Help & Demos and renders the settings dashboard wrapper.
-  - [Enqueue.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/pdf-embed-block/includes/Enqueue.php): Enqueues editor blocks scripts, Adobe SDK scripts, and dashboard style assets.
+  - [Enqueue.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/pdf-embed-block/includes/Enqueue.php): Enqueues the block editor's viewer options and the dashboard assets.
   - [ShortCode.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/pdf-embed-block/includes/ShortCode.php): Handles shortcode rendering.
   - [CustomColumn.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/pdf-embed-block/includes/CustomColumn.php): Appends a quick copy-to-clipboard shortcode column in the PDF CPT admin table.
   - [RestAPI.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/pdf-embed-block/includes/RestAPI.php): Processes backend AJAX settings requests securely.
@@ -96,19 +100,23 @@ Embed any saved PDF Embed configuration anywhere on your site:
 
 ### Development Workflow
 
-1. Install development dependencies:
+You need Node.js 22.19 or later. `bpl-tools` must be next to the plugin folder, because `src` imports it from there.
+
+1. Download `bpl-tools` next to the plugin folder and install the packages of both:
    ```bash
-   npm install
+   git clone --branch v3.2.1 https://github.com/bPlugins/bpl-tools.git ../bpl-tools
+   (cd ../bpl-tools && npm ci)
+   npm ci
    ```
 2. Start development hot-rebuild mode:
    ```bash
    npm start
    ```
-3. Compile minified assets for release:
+3. Compile minified assets for release and create the installable `pdf-embed-block.zip` in the plugin's root folder:
    ```bash
    npm run build
    ```
-4. Package plugin into a clean distribution ZIP file:
+4. Do the same after updating the translation files:
    ```bash
    npm run make-zip
    ```

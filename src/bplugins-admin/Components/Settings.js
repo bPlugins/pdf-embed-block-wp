@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import useWPAjax from '../../../../bpl-tools/hooks/useWPAjax';
 
 const Settings = ({
+    adminUrl = '',
     deleteDataOnUninstall,
     uninstallNonce,
     globalViewerOptions = {},
@@ -100,6 +101,35 @@ const Settings = ({
                 width: '100%',
                 alignItems: 'stretch'
             }}>
+                {/* Adobe API Key Note */}
+                <div
+                    className='bPlDashboardSettings bPlDashboardCard'
+                    style={{
+                        width: '100%',
+                        boxSizing: 'border-box',
+                        padding: '24px',
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '0'
+                    }}
+                >
+                    <h2 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: '700', color: '#070127' }}>
+                        🔑 {__('Adobe API Key Required', 'pdf-embed-block')}
+                    </h2>
+                    <p style={{ margin: '0 0 12px', fontSize: '13px', color: '#1b2e4b', lineHeight: '1.4' }}>
+                        {__('This plugin needs a free Adobe PDF Embed API client ID (API key). No PDF is displayed without it. Get the client ID from Adobe, then add the PDF Embed block to a page or post, paste the client ID in the block and save it. You only need to do this once.', 'pdf-embed-block')}
+                    </p>
+                    <p style={{ margin: 0, fontSize: '13px', lineHeight: '1.4' }}>
+                        <a href='https://documentcloud.adobe.com/dc-integration-creation-app-cdn/main.html?api=pdf-embed-api' target='_blank' rel='noreferrer'>
+                            {__('Get a free client ID from Adobe', 'pdf-embed-block')}
+                        </a>
+                        {' | '}
+                        <a href={`${adminUrl}post-new.php?post_type=pdf_embed`}>
+                            {__('Add a PDF Embed', 'pdf-embed-block')}
+                        </a>
+                    </p>
+                </div>
+
                 {/* Global PDF Viewer Settings Profile Card */}
                 {showGlobalProfileCard && (
                     <div

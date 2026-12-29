@@ -1,10 +1,12 @@
+import { isSafeUrl } from './utils/sanitize';
+
 class ViewSDKClient {
 	constructor(targetWindow = window, targetDocument = document) {
 		this.targetWindow = targetWindow;
 		this.targetDocument = targetDocument;
 
 		this.readyPromise = new Promise(resolve => {
-			if (this.targetWindow.AdobeDC) {
+			if (this.targetWindow.AdobeDC?.View) {
 				resolve();
 			} else {
 				if (!this.targetDocument.getElementById('adobe-dc-sdk-script')) {
@@ -26,7 +28,12 @@ class ViewSDKClient {
 
 	previewFile(divId, viewerConfig, attributes, pebAPIKey, passedGlobalOptions) {
 		const { file, options = {} } = attributes;
-		const globalOpts = passedGlobalOptions || this.targetWindow.BPLG_DATA?.globalViewerOptions || this.targetWindow.PEB_BLOCK_DATA?.globalViewerOptions || {};
+
+		if (!isSafeUrl(file?.url)) {
+			return Promise.resolve();
+		}
+
+		const globalOpts = passedGlobalOptions || window.PEB_BLOCK_DATA?.globalViewerOptions || {};
 		const forceGlobal = globalOpts.forceGlobal ?? false;
 
 		const showDownloadPDF = forceGlobal ? (globalOpts.showDownloadPDF ?? false) : (options.showDownloadPDF ?? globalOpts.showDownloadPDF ?? false);

@@ -1,35 +1,35 @@
-var gulp = require("gulp");
-const zip = require("gulp-zip").default;
+const path = require("path");
+const { Transform } = require("stream");
+const gulp = require("gulp");
+const gulpZip = require("gulp-zip").default;
 
-function bundle() {
-  return gulp
-    .src([
-      "**/*",
-      "!node_modules/**",
-      "!src/**",
-      "!zip/**",
-      "!bundled/**",
-      "!.git/**",
-      "!gulpfile.js",
-      "!package.json",
-      "!package-lock.json",
-      "!webpack.config.js",
-      "!.gitignore",
-      "!.eslintrc.js",
-      "!README.md",
-      "!readme.md",
-      "!todo.txt"
-    ])
-    .pipe(gulp.dest("bundled/pdf-embed-block"));
-}
+const slug = "pdf-embed-block";
 
-exports.bundle = bundle;
+// Everything that goes into the installable plugin. Hidden files are left out.
+const files = [
+  "build/**/*",
+  "includes/**/*",
+  "languages/**/*",
+  "vendor/**/*",
+  "index.php",
+  "readme.txt",
+  "uninstall.php",
+  "!**/*.map"
+];
 
-exports.zip = () => {
-  return (
-    gulp
-      .src(["bundled/**"])
-      .pipe(zip("pdf-embed-block.zip"))
-      .pipe(gulp.dest("zip"))
-  );
-};
+// WordPress expects all files inside one folder named after the plugin.
+const intoPluginFolder = () =>
+  new Transform({
+    objectMode: true,
+    transform(file, _, done) {
+      file.path = path.join(file.base, slug, file.relative);
+      done(null, file);
+    }
+  });
+
+exports.zip = () =>
+  gulp
+    .src(files, { base: ".", nodir: true, encoding: false }) // gulp 5 breaks images without encoding: false
+    .pipe(intoPluginFolder())
+    .pipe(gulpZip(`${slug}.zip`))
+    .pipe(gulp.dest("."));

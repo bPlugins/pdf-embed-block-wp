@@ -3,22 +3,19 @@ import {
 	docEmbedder, excelEmbedder, excelViewer, flipbookPdfIcon, googleDocsViewer, googleSheets,
 	googleSlides, mozilaPDF, nativePdfIcon, pdfIcon, powerpointEmbedder, powerpointViewer, sleekPdfIcon, wordViewer
 } from "./icons";
+import thumbnail from '../assets/pdf-embed-block.png';
 
 const slug = 'pdf-embed-block';
 
 export const dashboardInfo = (info) => {
-	const { version, isPremium, hasPro, deleteDataOnUninstall, uninstallNonce, globalViewerOptions, globalOptionsNonce, adminUrl = '' } = info;
-
-	const proSuffix = isPremium ? ' Pro' : '';
+	const { version, deleteDataOnUninstall, uninstallNonce, globalViewerOptions, globalOptionsNonce, adminUrl = '' } = info;
 
 	return {
-		name: `PDF Embed Block${proSuffix}`,
-		displayName: `PDF Embed Block${proSuffix} - Embed PDF Files in Posts or Pages`,
+		name: 'PDF Embed Block',
+		displayName: 'PDF Embed Block - Embed PDF Files in Posts or Pages',
 		description: 'Embedding a PDF through the Gutenberg block editor is now a breeze, thanks to the PDF Embed Block plugin. Tackling the once daunting task of PDF integration is made seamless, allowing you to effortlessly embed your PDF files directly into the block editor, ensuring a smooth and consistent experience across all browsers.',
 		slug,
 		version,
-		isPremium,
-		hasPro,
 		deleteDataOnUninstall,
 		uninstallNonce,
 		globalViewerOptions,
@@ -28,8 +25,7 @@ export const dashboardInfo = (info) => {
 		displayOurPlugins: true,
 		media: {
 			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
+			thumbnail
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
@@ -39,8 +35,7 @@ export const dashboardInfo = (info) => {
 		},
 		freemius: {
 			product_id: 21138,
-			plan_id: 35270,
-			public_key: 'pk_aaf93da06d368386d3fd060373257',
+			plan_id: 35270
 		},
 		action: 'pebGetBlocks',
 		startButton: {
@@ -57,93 +52,126 @@ export const demoInfo = {
 		{
 			"title": "PDF Embed (Default)",
 			"url": 'https://bblockswp.com/demo/pdf-embed/',
-			"icon": pdfIcon,
-			"type": 'iframe'
+			"icon": pdfIcon
 		},
 		{
 			"title": "3D Flipbook Viewer",
 			"url": 'https://bblockswp.com/demo/3d-flipbook-viewer/',
-			"icon": flipbookPdfIcon,
-			"type": 'iframe'
+			"icon": flipbookPdfIcon
 		},
 		{
 			"title": "Sleek PDF Viewer",
 			"url": 'https://bblockswp.com/demo/sleek-pdf-viewer/',
-			"icon": sleekPdfIcon,
-			"type": 'iframe'
+			"icon": sleekPdfIcon
 		},
 		{
 			"title": "Native PDF Viewer",
 			"url": 'https://bblockswp.com/demo/native-pdf-viewer/',
-			"icon": nativePdfIcon,
-			"type": 'iframe'
+			"icon": nativePdfIcon
 		},
 		{
 			"title": "Mozilla PDF Viewer",
 			"url": 'https://bblockswp.com/demo/mozila-viewer/',
-			"icon": mozilaPDF,
-			"type": 'iframe'
+			"icon": mozilaPDF
 		},
 		{
 			"title": "Doc Embedder",
 			"url": 'https://bblockswp.com/demo/doc-embedder/',
-			"icon": docEmbedder,
-			"type": 'iframe'
+			"icon": docEmbedder
 		},
 		{
 			"title": "Word Viewer",
 			"url": 'https://bblockswp.com/demo/word-viewer/',
-			"icon": wordViewer,
-			"type": 'iframe'
+			"icon": wordViewer
 		},
 		{
 			"title": "Excel Embedder",
 			"url": 'https://bblockswp.com/demo/excel-embedder/',
-			"icon": excelEmbedder,
-			"type": 'iframe'
+			"icon": excelEmbedder
 		},
 		{
 			"title": "Excel Viewer",
 			"url": 'https://bblockswp.com/demo/excel-viewer/',
-			"icon": excelViewer,
-			"type": 'iframe'
+			"icon": excelViewer
 		},
 		{
 			"title": "Google Docs Viewer",
 			"url": 'https://bblockswp.com/demo/google-docs-viewer/',
-			"icon": googleDocsViewer,
-			"type": 'iframe'
+			"icon": googleDocsViewer
 		},
 		{
 			"title": "Google Sheets",
 			"url": 'https://bblockswp.com/demo/google-sheets/',
-			"icon": googleSheets,
-			"type": 'iframe'
+			"icon": googleSheets
 		},
 		{
 			"title": "Google Slides",
 			"url": 'https://bblockswp.com/demo/google-slides/',
-			"icon": googleSlides,
-			"type": 'iframe'
+			"icon": googleSlides
 		},
 		{
 			"title": "PowerPoint Embedder",
 			"url": 'https://bblockswp.com/demo/powerpoint-embedder/',
-			"icon": powerpointEmbedder,
-			"type": 'iframe'
+			"icon": powerpointEmbedder
 		},
 		{
 			"title": "PowerPoint Viewer",
 			"url": 'https://bblockswp.com/demo/powerpoint-viewer/',
-			"icon": powerpointViewer,
-			"type": 'iframe'
+			"icon": powerpointViewer
 		}
 
 	]
 }
 
+/**
+ * Plan data for the Pricing and Feature Comparison tabs, bundled so that neither tab requests anything.
+ * Copied from https://api.bplugins.com/wp-json/bpl/v1/products/21138 on 29 Dec 2026: update it when a price or a feature changes.
+ */
+export const productInfo = {
+	id: 21138,
+	plans: [
+		{
+			id: 35269,
+			name: 'free',
+			title: 'Free',
+			features: [
+				{ title: 'Embed PDFs with Gutenberg Block' },
+				{ title: 'Responsive Viewer Width' },
+				{ title: 'Custom Viewer Height' },
+				{ title: 'Display or Edit File Name' },
+				{ title: 'ShortCode to embed PDF anywhere' },
+				{ title: 'Cross-Browser Compatible' },
+				{ title: 'Lightweight & Easy Setup' }
+			]
+		},
+		{
+			id: 35270,
+			name: 'pro',
+			title: 'Pro',
+			pricing: [
+				{ licenses: 1, lifetime: 29 },
+				{ licenses: 3, lifetime: 79 },
+				{ licenses: null, lifetime: 199 }
+			],
+			features: [
+				{ title: 'Embed PDFs with Gutenberg Block' },
+				{ title: 'Responsive Viewer Width' },
+				{ title: 'Custom Viewer Height' },
+				{ title: 'Display or Edit File Name' },
+				{ title: 'ShortCode to embed PDF anywhere' },
+				{ title: 'Cross-Browser Compatible' },
+				{ title: 'Lightweight & Easy Setup' },
+				{ title: 'Multiple Document Viewer Types' },
+				{ title: 'Show/Hide Download & Print' },
+				{ title: 'Padding, Border & Shadow' },
+				{ title: 'Modern Viewer Layout Styles' },
+				{ title: 'Enhanced Document Display' }
+			]
+		}
+	]
+}
+
 export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
 	pluginId: 21138,
 	planId: 35270,
 	licenses: [
@@ -237,6 +265,18 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			type: 'update',
+			version: '1.3.5 - 29 Dec, 2026',
+			list: [
+				'Security: Block sizes, alignment and PDF links are now checked before they are used.',
+				"Privacy: Adobe's viewer script loads only after you save an API key and select a PDF.",
+				'Privacy: The dashboard pages no longer load images or data from our servers.',
+				'Improved: Smaller block editor script, and Freemius Lite SDK updated to 2.3.5.',
+				'Fixed: Block crash on the Widgets screen, and a shortcode error when its ID is missing or its post is empty.',
+				'Removed: Promotional banner on the WordPress Dashboard.'
+			]
+		},
+		{
 			type: 'new',
 			version: '1.3.3 - 08 Aug, 2026',
 			list: [
@@ -274,20 +314,5 @@ export const welcomeInfo = (adminUrl) => ({
 		}
 	],
 	changelogsLimit: 3,
-	changelogsReadMoreLabel: 'View More Changelogs',
-	proFeatures: [
-		'14+ Dedicated Document Viewer Blocks',
-		'Interactive 3D Flipbook Viewer with Page-Turn Animation',
-		'Sleek, Native & Mozilla PDF.js Viewers',
-		'Word, Excel & PowerPoint Document Viewers',
-		'Google Docs, Sheets & Slides Embedders',
-		'Custom Container Padding, Margin, Border & Box Shadow Controls',
-		'Lightbox Modal & Full-Window View Modes'
-	]
-
-
+	changelogsReadMoreLabel: 'View More Changelogs'
 })
-
-
-
-

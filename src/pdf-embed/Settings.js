@@ -3,19 +3,21 @@ import { compose } from '@wordpress/compose';
 import { __ } from '@wordpress/i18n';
 import { InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, PanelRow, SelectControl, ToggleControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
-import { Label, Notice } from '../../../bpl-tools/Components';
+import Label from '../../../bpl-tools/Components/Label/Label';
+import Notice from '../../../bpl-tools/Components/Notice';
 import { pxUnit, perUnit, emUnit, vhUnit } from '../../../bpl-tools/utils/options';
 import SettingsSaveForm from './SettingsSaveForm';
 import { embedModes } from './utils/options';
-import { AdvertiseCard } from '../../../bpl-tools/ProControls';
+import { getEmbedMode } from './utils/getEmbedMode';
+import AdvertiseCard from '../../../bpl-tools/Components/AdvertiseCard';
 import PDFFileSelector from './components/PDFFileSelector';
 
 const Settings = ({ attributes, setAttributes, data, dataLoading, saveData, isLoading, siteUrl }) => {
 	const { config, options = {}, width, height, file = {} } = attributes || {};
-	const { embedMode = '' } = config;
+	const embedMode = getEmbedMode(config);
 	const hasFile = Boolean(file?.url);
 
-	const globalOpts = window.PEB_BLOCK_DATA?.globalViewerOptions || window.BPLG_DATA?.globalViewerOptions || {};
+	const globalOpts = window.PEB_BLOCK_DATA?.globalViewerOptions || {};
 	const forceGlobal = globalOpts.forceGlobal ?? false;
 
 	const showDownloadPDF = forceGlobal ? (globalOpts.showDownloadPDF ?? false) : (options.showDownloadPDF ?? globalOpts.showDownloadPDF ?? false);
@@ -54,21 +56,21 @@ const Settings = ({ attributes, setAttributes, data, dataLoading, saveData, isLo
 							</div>
 						)}
 						<ToggleControl
-							className='mt10'
+							className='bPlMT10'
 							label={__('Show Download PDF', 'pdf-embed-block')}
 							checked={showDownloadPDF}
 							onChange={(value) => setAttributes({ options: { ...options, showDownloadPDF: value } })}
 							disabled={forceGlobal}
 						/>
 						<ToggleControl
-							className='mt10'
+							className='bPlMT10'
 							label={__('Show Print PDF', 'pdf-embed-block')}
 							checked={showPrintPDF}
 							onChange={(value) => setAttributes({ options: { ...options, showPrintPDF: value } })}
 							disabled={forceGlobal}
 						/>
 						<ToggleControl
-							className='mt10'
+							className='bPlMT10'
 							label={__('Show Fullscreen Mode', 'pdf-embed-block')}
 							checked={showFullScreen}
 							onChange={(value) => setAttributes({ options: { ...options, showFullScreen: value } })}
@@ -77,11 +79,11 @@ const Settings = ({ attributes, setAttributes, data, dataLoading, saveData, isLo
 					</PanelBody>
 
 					<PanelBody className='bPlPanelBody' title={__('Layout Settings', 'pdf-embed-block')} initialOpen={false}>
-						<UnitControl className='mt10' label={__('Width:', 'pdf-embed-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(650), perUnit(100), emUnit(40)]} isResetValueOnUnitChange={true} />
+						<UnitControl className='bPlMT10' label={__('Width:', 'pdf-embed-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(650), perUnit(100), emUnit(40)]} isResetValueOnUnitChange={true} />
 
-						{'IN_LINE' !== embedMode && <UnitControl className='mt10' label={__('Height:', 'pdf-embed-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(459), vhUnit(100), emUnit(28)]} isResetValueOnUnitChange={true} />}
+						{'IN_LINE' !== embedMode && <UnitControl className='bPlMT10' label={__('Height:', 'pdf-embed-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(459), vhUnit(100), emUnit(28)]} isResetValueOnUnitChange={true} />}
 
-						<Notice status='premium' isIcon={true} className='mt20'>
+						<Notice status='premium' isIcon={true} className='bPlMT20'>
 							{__('Padding, Margin, Border & Shadow settings are available in the Pro version.', 'pdf-embed-block')}
 						</Notice>
 

@@ -1,7 +1,8 @@
 import { __ } from "@wordpress/i18n";
 import { useState, useRef } from "@wordpress/element";
 import { TextControl } from "@wordpress/components";
-import { InlineDetailMediaUpload, Label } from "../../../../bpl-tools/Components";
+import Label from "../../../../bpl-tools/Components/Label/Label";
+import { InlineDetailMediaUpload } from "../../../../bpl-tools/Components/MediaControl/MediaControl";
 import { debounce } from "../../../../bpl-tools/utils/functions";
 
 const PDFFileSelector = ({ attributes, setAttributes, pdfType = "embed" }) => {
@@ -28,7 +29,7 @@ const PDFFileSelector = ({ attributes, setAttributes, pdfType = "embed" }) => {
             />
 
             {hasFile && ["embed"].includes(pdfType) && <>
-                <Label className='mt10'>{__('PDF File Name:', 'pdf-embed-block')}</Label>
+                <Label className='bPlMT10'>{__('PDF File Name:', 'pdf-embed-block')}</Label>
                 <TextControl value={title} onChange={val => {
                     setTitle(val);
                     updateTitle(file, val);
